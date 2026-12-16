@@ -1,12 +1,10 @@
 [build-system]
 build-backend = "uv_build"
-
 requires = [ "uv-build>=0.8,<0.9" ]
 
 [project]
 name = "lazyscribe-yaml"
-version = "0.2.2"
-
+version = "0.2.3"
 description = "YAML-based artifact handler for Lazyscribe"
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { text = "MIT license" }
@@ -23,21 +21,34 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["attrs<=26.1.0,>=21.2", "lazyscribe!=3,<=2.4.0,>=2", "py-yaml12<=0.2.1,>=0.1", "pyyaml<=6.0.4,>=5.4"]
-
-optional-dependencies.build = ["commitizen", "uv"]
-optional-dependencies.dev = ["lazyscribe-yaml[build]", "lazyscribe-yaml[qa]", "lazyscribe-yaml[tests]"]
-optional-dependencies.qa = ["edgetest", "mypy", "pre-commit", "pyproject-fmt", "ruff", "types-python-slugify", "types-pyyaml", "uv"]
-optional-dependencies.tests = ["pytest", "pytest-cov", "time-machine"]
-urls."Documentation" = "https://github.com/lazyscribe/lazyscribe-yaml"
-urls."Repository" = "https://github.com/lazyscribe/lazyscribe-yaml"
+dependencies = [ "attrs<=26.1,>=21.2", "lazyscribe!=3,<=2.4,>=2", "py-yaml12<=0.2.1,>=0.1", "pyyaml<=6.0.4,>=5.4" ]
+optional-dependencies.build = [ "commitizen", "uv" ]
+optional-dependencies.dev = [ "lazyscribe-yaml[build]", "lazyscribe-yaml[qa]", "lazyscribe-yaml[tests]" ]
+optional-dependencies.qa = [
+  "edgetest",
+  "mypy",
+  "pre-commit",
+  "pyproject-fmt",
+  "ruff",
+  "types-python-slugify",
+  "types-pyyaml",
+  "uv"
+]
+optional-dependencies.tests = [ "pytest", "pytest-cov", "time-machine" ]
+urls.Documentation = "https://github.com/lazyscribe/lazyscribe-yaml"
+urls.Repository = "https://github.com/lazyscribe/lazyscribe-yaml"
 entry-points."lazyscribe.artifact_type".yaml = "lazyscribe_yaml:YAMLArtifact"
 entry-points."lazyscribe.artifact_type".yaml12 = "lazyscribe_yaml:YAML12Artifact"
 
+[tool.uv]
+build-backend.module-name = "lazyscribe_yaml"
+build-backend.module-root = ""
+
 [tool.ruff]
 target-version = "py310"
-
 lint.select = [
   "B",                # flake8-bugbear
   "C",                # flake8-comprehensions
@@ -64,28 +75,24 @@ lint.flake8-tidy-imports.ban-relative-imports = "all"
 lint.pydocstyle.convention = "numpy"
 lint.preview = true
 
+[tool.mypy]
+ignore_missing_imports = true
+python_version = "3.10"
+check_untyped_defs = true
+warn_return_any = true
+allow_redefinition = true
+warn_unused_configs = true
+
 [tool.coverage]
 run.relative_files = true
 
-[tool.mypy]
-python_version = "3.10"
-warn_return_any = true
-warn_unused_configs = true
-ignore_missing_imports = true
-allow_redefinition = true
-check_untyped_defs = true
-
-[tool.uv.build-backend]
-module-name = "lazyscribe_yaml"
-module-root = ""
-
 [tool.commitizen]
 version_provider = "uv"
-tag_format = "v$version"
-update_changelog_on_bump = true
 version_files = [
   "lazyscribe_yaml/_meta.py:__version__",
 ]
+tag_format = "v$version"
+update_changelog_on_bump = true
 
 [tool.edgetest]
 exclude_newer = "3 days"
