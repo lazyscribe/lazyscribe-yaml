@@ -4,7 +4,7 @@
 name: Run edgetest
 on:
   schedule:
-    - cron: '35 17 * * 5'
+    - cron: '35 17 * * *'
 jobs:
   edgetest:
     runs-on: ubuntu-latest
